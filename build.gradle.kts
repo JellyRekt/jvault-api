@@ -104,6 +104,19 @@ publishing {
                 }
             }
         }
+        maven {
+            name = "CentralSnapshots"
+            url = uri("https://central.sonatype.com/repository/maven-snapshots/")
+
+            val centralUsername = System.getenv("CENTRAL_USERNAME")
+            val centralPassword = System.getenv("CENTRAL_PASSWORD")
+            if (centralUsername != null && centralPassword != null) {
+                credentials {
+                    username = centralUsername
+                    password = centralPassword
+                }
+            }
+        }
     }
 }
 
