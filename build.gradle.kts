@@ -3,8 +3,8 @@ plugins {
     `maven-publish`
 }
 
-group = "net.milkbowl.vault"
-version = "2.21"
+group = "com.jellyrekt.vault"
+version = "2.22-SNAPSHOT"
 description = "VaultUnlockedAPI"
 
 repositories {
@@ -70,6 +70,12 @@ publishing {
                     url = "https://cfh.dev"
                     organization = "The New Economy"
                     organizationUrl = "https://tnemc.net"
+                }
+                developer {
+                    id = "merenze"
+                    name = "Matthew Renze"
+                    email = "merenze@gmail.com"
+                    url = "https://github.com/merenze"
                 }
             }
             scm {
