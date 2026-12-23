@@ -150,7 +150,7 @@ public interface Economy {
   default <T> T withAccountLock(@NotNull final String pluginName, @NotNull final UUID accountID,
                                 @NotNull final Duration timeout, @NotNull final Supplier<T> callback)
       throws TimeoutException, InterruptedException {
-    throw new UnsupportedOperationException("This economy provider doesn't support locking accounts");
+    throw new UnsupportedOperationException(getName() + " does not support locking accounts");
   }
 
   /*

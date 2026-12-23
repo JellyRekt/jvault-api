@@ -6,6 +6,7 @@ import java.time.Duration;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
 
@@ -29,5 +30,13 @@ public class AccountLockDefaultsTest {
         }));
 
     assertFalse(callbackRan.get());
+  }
+
+  @Test
+  public void withAccountLock_byDefault_namesTheProviderInTheException() {
+    final UnsupportedOperationException exception = assertThrows(UnsupportedOperationException.class, () ->
+        economy.withAccountLock("TestPlugin", UUID.randomUUID(), Duration.ofSeconds(1), () -> null));
+
+    assertEquals("MinimalEconomy does not support locking accounts", exception.getMessage());
   }
 }

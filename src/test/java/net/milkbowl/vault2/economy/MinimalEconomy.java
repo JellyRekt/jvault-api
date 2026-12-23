@@ -8,7 +8,8 @@ import java.util.UUID;
 
 /**
  * A provider that implements only what the interface requires, so tests can check the defaults an
- * existing provider inherits. Every method it had to implement fails the test if it's called.
+ * existing provider inherits. Apart from its name, every method it had to implement fails the test if
+ * it's called.
  */
 class MinimalEconomy implements Economy {
 
@@ -19,7 +20,7 @@ class MinimalEconomy implements Economy {
 
   @Override
   public String getName() {
-    throw notExpected();
+    return "MinimalEconomy";
   }
 
   @Override
