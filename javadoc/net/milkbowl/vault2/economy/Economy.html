@@ -17,7 +17,7 @@
     catch(err) {
     }
 //-->
-var methods = {"i0":50,"i1":50,"i2":50,"i3":6,"i4":6,"i5":18,"i6":18,"i7":18,"i8":6,"i9":6,"i10":18,"i11":18,"i12":18,"i13":18,"i14":18,"i15":18,"i16":18,"i17":18,"i18":18,"i19":18,"i20":38,"i21":6,"i22":38,"i23":6,"i24":6,"i25":6,"i26":6,"i27":6,"i28":6,"i29":6,"i30":6,"i31":6,"i32":38,"i33":38,"i34":6,"i35":6,"i36":6,"i37":18,"i38":6,"i39":38,"i40":38,"i41":38,"i42":6,"i43":6,"i44":6,"i45":6,"i46":6,"i47":6,"i48":6,"i49":6,"i50":6,"i51":6,"i52":6,"i53":6,"i54":6,"i55":6,"i56":6,"i57":6,"i58":6,"i59":6,"i60":18,"i61":18,"i62":18,"i63":6,"i64":18,"i65":18,"i66":18,"i67":18,"i68":6,"i69":6,"i70":6,"i71":6};
+var methods = {"i0":50,"i1":50,"i2":50,"i3":6,"i4":6,"i5":18,"i6":18,"i7":18,"i8":6,"i9":6,"i10":18,"i11":18,"i12":18,"i13":18,"i14":18,"i15":18,"i16":18,"i17":18,"i18":18,"i19":18,"i20":38,"i21":6,"i22":38,"i23":6,"i24":6,"i25":6,"i26":6,"i27":6,"i28":6,"i29":6,"i30":6,"i31":6,"i32":38,"i33":38,"i34":6,"i35":6,"i36":6,"i37":18,"i38":6,"i39":38,"i40":38,"i41":38,"i42":6,"i43":6,"i44":6,"i45":6,"i46":6,"i47":6,"i48":6,"i49":6,"i50":6,"i51":6,"i52":6,"i53":6,"i54":6,"i55":6,"i56":6,"i57":6,"i58":6,"i59":6,"i60":18,"i61":18,"i62":18,"i63":6,"i64":18,"i65":18,"i66":18,"i67":18,"i68":18,"i69":6,"i70":18,"i71":6,"i72":6,"i73":6};
 var tabs = {65535:["t0","All Methods"],2:["t2","Instance Methods"],4:["t3","Abstract Methods"],16:["t5","Default Methods"],32:["t6","Deprecated Methods"]};
 var altColor = "altColor";
 var rowColor = "rowColor";
@@ -656,11 +656,17 @@ var activeTableTab = "activeTableTab";
 </tr>
 <tr id="i64" class="altColor">
 <td class="colFirst"><code>default boolean</code></td>
+<td class="colLast"><code><span class="memberNameLink"><a href="../../../../net/milkbowl/vault2/economy/Economy.html#supportsAccountLock--">supportsAccountLock</a></span>()</code>
+<div class="block">Returns true if the economy plugin supports locking accounts.</div>
+</td>
+</tr>
+<tr id="i65" class="rowColor">
+<td class="colFirst"><code>default boolean</code></td>
 <td class="colLast"><code><span class="memberNameLink"><a href="../../../../net/milkbowl/vault2/economy/Economy.html#supportsAsync--">supportsAsync</a></span>()</code>
 <div class="block">Indicates whether asynchronous operations are supported.</div>
 </td>
 </tr>
-<tr id="i65" class="rowColor">
+<tr id="i66" class="altColor">
 <td class="colFirst"><code>default <a href="../../../../net/milkbowl/vault2/economy/MultiEconomyResponse.html" title="class in net.milkbowl.vault2.economy">MultiEconomyResponse</a></code></td>
 <td class="colLast"><code><span class="memberNameLink"><a href="../../../../net/milkbowl/vault2/economy/Economy.html#transfer-java.lang.String-java.util.UUID-java.util.UUID-java.math.BigDecimal-">transfer</a></span>(@NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/String.html?is-external=true" title="class or interface in java.lang">String</a>&nbsp;pluginName,
         @NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/util/UUID.html?is-external=true" title="class or interface in java.util">UUID</a>&nbsp;from,
@@ -669,7 +675,7 @@ var activeTableTab = "activeTableTab";
 <div class="block">Transfers a specified monetary amount from one user to another within the context of a given plugin.</div>
 </td>
 </tr>
-<tr id="i66" class="altColor">
+<tr id="i67" class="rowColor">
 <td class="colFirst"><code>default <a href="../../../../net/milkbowl/vault2/economy/MultiEconomyResponse.html" title="class in net.milkbowl.vault2.economy">MultiEconomyResponse</a></code></td>
 <td class="colLast"><code><span class="memberNameLink"><a href="../../../../net/milkbowl/vault2/economy/Economy.html#transfer-java.lang.String-java.util.UUID-java.util.UUID-java.lang.String-java.math.BigDecimal-">transfer</a></span>(@NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/String.html?is-external=true" title="class or interface in java.lang">String</a>&nbsp;pluginName,
         @NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/util/UUID.html?is-external=true" title="class or interface in java.util">UUID</a>&nbsp;from,
@@ -679,7 +685,7 @@ var activeTableTab = "activeTableTab";
 <div class="block">Transfers a specific amount of currency from one account to another within the same world.</div>
 </td>
 </tr>
-<tr id="i67" class="rowColor">
+<tr id="i68" class="altColor">
 <td class="colFirst"><code>default <a href="../../../../net/milkbowl/vault2/economy/MultiEconomyResponse.html" title="class in net.milkbowl.vault2.economy">MultiEconomyResponse</a></code></td>
 <td class="colLast"><code><span class="memberNameLink"><a href="../../../../net/milkbowl/vault2/economy/Economy.html#transfer-java.lang.String-java.util.UUID-java.util.UUID-java.lang.String-java.lang.String-java.math.BigDecimal-">transfer</a></span>(@NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/String.html?is-external=true" title="class or interface in java.lang">String</a>&nbsp;pluginName,
         @NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/util/UUID.html?is-external=true" title="class or interface in java.util">UUID</a>&nbsp;from,
@@ -690,7 +696,7 @@ var activeTableTab = "activeTableTab";
 <div class="block">Transfers a specified amount of currency from one account to another within a specific world.</div>
 </td>
 </tr>
-<tr id="i68" class="altColor">
+<tr id="i69" class="rowColor">
 <td class="colFirst"><code>boolean</code></td>
 <td class="colLast"><code><span class="memberNameLink"><a href="../../../../net/milkbowl/vault2/economy/Economy.html#updateAccountPermission-java.lang.String-java.util.UUID-java.util.UUID-net.milkbowl.vault2.economy.AccountPermission-boolean-">updateAccountPermission</a></span>(@NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/String.html?is-external=true" title="class or interface in java.lang">String</a>&nbsp;pluginName,
                        @NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/util/UUID.html?is-external=true" title="class or interface in java.util">UUID</a>&nbsp;accountID,
@@ -700,7 +706,17 @@ var activeTableTab = "activeTableTab";
 <div class="block">Updates the account permission for a specific plugin and user.</div>
 </td>
 </tr>
-<tr id="i69" class="rowColor">
+<tr id="i70" class="altColor">
+<td class="colFirst"><code>default &lt;T&gt;&nbsp;T</code></td>
+<td class="colLast"><code><span class="memberNameLink"><a href="../../../../net/milkbowl/vault2/economy/Economy.html#withAccountLock-java.lang.String-java.util.UUID-java.time.Duration-java.util.function.Supplier-">withAccountLock</a></span>(@NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/String.html?is-external=true" title="class or interface in java.lang">String</a>&nbsp;pluginName,
+               @NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/util/UUID.html?is-external=true" title="class or interface in java.util">UUID</a>&nbsp;accountID,
+               @NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/time/Duration.html?is-external=true" title="class or interface in java.time">Duration</a>&nbsp;timeout,
+               @NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html?is-external=true" title="class or interface in java.util.function">Supplier</a>&lt;T&gt;&nbsp;callback)</code>
+<div class="block">Runs a callback while holding an exclusive lock on an account, so that the callback can check
+ the account and act on the result without anything else changing it in between.</div>
+</td>
+</tr>
+<tr id="i71" class="rowColor">
 <td class="colFirst"><code>@NotNull <a href="../../../../net/milkbowl/vault2/economy/EconomyResponse.html" title="class in net.milkbowl.vault2.economy">EconomyResponse</a></code></td>
 <td class="colLast"><code><span class="memberNameLink"><a href="../../../../net/milkbowl/vault2/economy/Economy.html#withdraw-java.lang.String-java.util.UUID-java.math.BigDecimal-">withdraw</a></span>(@NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/String.html?is-external=true" title="class or interface in java.lang">String</a>&nbsp;pluginName,
         @NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/util/UUID.html?is-external=true" title="class or interface in java.util">UUID</a>&nbsp;accountID,
@@ -708,7 +724,7 @@ var activeTableTab = "activeTableTab";
 <div class="block">Withdraw an amount from an account associated with a UUID</div>
 </td>
 </tr>
-<tr id="i70" class="altColor">
+<tr id="i72" class="altColor">
 <td class="colFirst"><code>@NotNull <a href="../../../../net/milkbowl/vault2/economy/EconomyResponse.html" title="class in net.milkbowl.vault2.economy">EconomyResponse</a></code></td>
 <td class="colLast"><code><span class="memberNameLink"><a href="../../../../net/milkbowl/vault2/economy/Economy.html#withdraw-java.lang.String-java.util.UUID-java.lang.String-java.math.BigDecimal-">withdraw</a></span>(@NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/String.html?is-external=true" title="class or interface in java.lang">String</a>&nbsp;pluginName,
         @NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/util/UUID.html?is-external=true" title="class or interface in java.util">UUID</a>&nbsp;accountID,
@@ -717,7 +733,7 @@ var activeTableTab = "activeTableTab";
 <div class="block">Withdraw an amount from an account associated with a UUID on a given world</div>
 </td>
 </tr>
-<tr id="i71" class="rowColor">
+<tr id="i73" class="rowColor">
 <td class="colFirst"><code>@NotNull <a href="../../../../net/milkbowl/vault2/economy/EconomyResponse.html" title="class in net.milkbowl.vault2.economy">EconomyResponse</a></code></td>
 <td class="colLast"><code><span class="memberNameLink"><a href="../../../../net/milkbowl/vault2/economy/Economy.html#withdraw-java.lang.String-java.util.UUID-java.lang.String-java.lang.String-java.math.BigDecimal-">withdraw</a></span>(@NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/String.html?is-external=true" title="class or interface in java.lang">String</a>&nbsp;pluginName,
         @NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/util/UUID.html?is-external=true" title="class or interface in java.util">UUID</a>&nbsp;accountID,
@@ -830,6 +846,67 @@ var activeTableTab = "activeTableTab";
          otherwise an empty <code>Optional</code>.</dd>
 <dt><span class="simpleTagLabel">Since:</span></dt>
 <dd>2.20</dd>
+</dl>
+</li>
+</ul>
+<a name="supportsAccountLock--">
+<!--   -->
+</a>
+<ul class="blockList">
+<li class="blockList">
+<h4>supportsAccountLock</h4>
+<pre>default&nbsp;boolean&nbsp;supportsAccountLock()</pre>
+<div class="block">Returns true if the economy plugin supports locking accounts.</div>
+<dl>
+<dt><span class="returnLabel">Returns:</span></dt>
+<dd>true if the economy plugin supports locking accounts.</dd>
+<dt><span class="simpleTagLabel">Since:</span></dt>
+<dd>2.22</dd>
+</dl>
+</li>
+</ul>
+<a name="withAccountLock-java.lang.String-java.util.UUID-java.time.Duration-java.util.function.Supplier-">
+<!--   -->
+</a>
+<ul class="blockList">
+<li class="blockList">
+<h4>withAccountLock</h4>
+<pre>default&nbsp;&lt;T&gt;&nbsp;T&nbsp;withAccountLock(@NotNull
+                              @NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/String.html?is-external=true" title="class or interface in java.lang">String</a>&nbsp;pluginName,
+                              @NotNull
+                              @NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/util/UUID.html?is-external=true" title="class or interface in java.util">UUID</a>&nbsp;accountID,
+                              @NotNull
+                              @NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/time/Duration.html?is-external=true" title="class or interface in java.time">Duration</a>&nbsp;timeout,
+                              @NotNull
+                              @NotNull <a href="https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html?is-external=true" title="class or interface in java.util.function">Supplier</a>&lt;T&gt;&nbsp;callback)
+                       throws <a href="https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/TimeoutException.html?is-external=true" title="class or interface in java.util.concurrent">TimeoutException</a>,
+                              <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/InterruptedException.html?is-external=true" title="class or interface in java.lang">InterruptedException</a></pre>
+<div class="block">Runs a callback while holding an exclusive lock on an account, so that the callback can check
+ the account and act on the result without anything else changing it in between.
+
+ <p>
+ Note: Providers must run the callback on the calling thread, and keep out every other change to
+ the account until it completes, including their own and those made through the legacy API. They
+ must release the lock even if the callback throws. Calls made by the callback use the lock it
+ holds, and must not wait indefinitely for another account's lock.
+ </p></div>
+<dl>
+<dt><span class="paramLabel">Type Parameters:</span></dt>
+<dd><code>T</code> - the type of the callback's result</dd>
+<dt><span class="paramLabel">Parameters:</span></dt>
+<dd><code>pluginName</code> - the name of the plugin calling the method; for logging and diagnostics only</dd>
+<dd><code>accountID</code> - the account to lock, in every world and currency; it doesn't have to exist</dd>
+<dd><code>timeout</code> - how long to wait for the lock, not how long the callback may run; zero or
+                negative means don't wait</dd>
+<dd><code>callback</code> - the operations to run while the account is locked</dd>
+<dt><span class="returnLabel">Returns:</span></dt>
+<dd>the callback's result</dd>
+<dt><span class="throwsLabel">Throws:</span></dt>
+<dd><code><a href="https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/TimeoutException.html?is-external=true" title="class or interface in java.util.concurrent">TimeoutException</a></code> - if the lock wasn't acquired in time; the callback didn't run</dd>
+<dd><code><a href="https://docs.oracle.com/javase/8/docs/api/java/lang/InterruptedException.html?is-external=true" title="class or interface in java.lang">InterruptedException</a></code> - if interrupted while waiting for the lock; the callback didn't run</dd>
+<dd><code><a href="https://docs.oracle.com/javase/8/docs/api/java/lang/UnsupportedOperationException.html?is-external=true" title="class or interface in java.lang">UnsupportedOperationException</a></code> - if the provider doesn't support locking</dd>
+<dt><span class="simpleTagLabel">Since:</span></dt>
+<dd>2.22</dd>
 </dl>
 </li>
 </ul>

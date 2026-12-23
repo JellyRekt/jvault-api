@@ -2858,6 +2858,10 @@
 <dd>
 <div class="block">Checks action support.</div>
 </dd>
+<dt><span class="memberNameLink"><a href="net/milkbowl/vault2/economy/Economy.html#supportsAccountLock--">supportsAccountLock()</a></span> - Method in interface net.milkbowl.vault2.economy.<a href="net/milkbowl/vault2/economy/Economy.html" title="interface in net.milkbowl.vault2.economy">Economy</a></dt>
+<dd>
+<div class="block">Returns true if the economy plugin supports locking accounts.</div>
+</dd>
 <dt><span class="memberNameLink"><a href="net/milkbowl/vault2/economy/Economy.html#supportsAsync--">supportsAsync()</a></span> - Method in interface net.milkbowl.vault2.economy.<a href="net/milkbowl/vault2/economy/Economy.html" title="interface in net.milkbowl.vault2.economy">Economy</a></dt>
 <dd>
 <div class="block">Indicates whether asynchronous operations are supported.</div>
@@ -3133,6 +3137,11 @@ the order they are declared.</div>
 </a>
 <h2 class="title">W</h2>
 <dl>
+<dt><span class="memberNameLink"><a href="net/milkbowl/vault2/economy/Economy.html#withAccountLock-java.lang.String-java.util.UUID-java.time.Duration-java.util.function.Supplier-">withAccountLock(String, UUID, Duration, Supplier&lt;T&gt;)</a></span> - Method in interface net.milkbowl.vault2.economy.<a href="net/milkbowl/vault2/economy/Economy.html" title="interface in net.milkbowl.vault2.economy">Economy</a></dt>
+<dd>
+<div class="block">Runs a callback while holding an exclusive lock on an account, so that the callback can check
+ the account and act on the result without anything else changing it in between.</div>
+</dd>
 <dt><span class="memberNameLink"><a href="net/milkbowl/vault2/economy/AsyncEconomy.html#withdraw-java.lang.String-java.util.UUID-java.math.BigDecimal-">withdraw(String, UUID, BigDecimal)</a></span> - Method in interface net.milkbowl.vault2.economy.<a href="net/milkbowl/vault2/economy/AsyncEconomy.html" title="interface in net.milkbowl.vault2.economy">AsyncEconomy</a></dt>
 <dd>
 <div class="block">Asynchronously withdraws a specified amount of money from an account associated with the given UUID.</div>
