@@ -104,47 +104,26 @@ public interface Economy {
   }
 
   /**
-   * Runs a callback while holding an exclusive lock on an account, so that the callback can
-   * check the account and act on the result without anything else changing it in between.
+   * Runs a callback while holding an exclusive lock on an account, so that the callback can check
+   * the account and act on the result without anything else changing it in between.
    *
-   * <p>Providers that support locking must:</p>
-   * <ul>
-   *   <li>run the callback at most once, on the calling thread, while the account is locked;</li>
-   *   <li>keep out every other change to the account until the callback completes, whether it
-   *       comes from another plugin, the legacy Vault API or the provider itself;</li>
-   *   <li>let calls the callback makes to the economy, including through the legacy Vault API,
-   *       operate on the locked account;</li>
-   *   <li>never let an operation the callback performs on another account wait indefinitely for
-   *       that account's lock, and report the operation as failed instead;</li>
-   *   <li>let the callback lock the same account again without waiting, and lock other
-   *       accounts;</li>
-   *   <li>release the lock when the callback completes, whether it returns or throws;</li>
-   *   <li>return the callback's result, or let its exception propagate unchanged;</li>
-   *   <li>throw instead of returning the callback's result if the callback's changes are lost
-   *       when the lock is released.</li>
-   * </ul>
-   *
-   * <p>The whole account is locked, in every world and currency. Reads from outside the callback
-   * don't have to wait, so they may see the account partway through the callback. Locking a second
-   * account inside a callback can deadlock with a callback that locks them in the opposite order,
-   * until a timeout expires.</p>
-   *
-   * <p>The lock covers only the calling thread, not work the callback hands to other threads.
-   * Whether changes made before the callback throws are undone is up to the provider.</p>
+   * <p>
+   * Note: Providers must run the callback on the calling thread, and keep out every other change to
+   * the account until it completes, including their own and those made through the legacy API. They
+   * must release the lock even if the callback throws. Calls made by the callback use the lock it
+   * holds, and must not wait indefinitely for another account's lock.
+   * </p>
    *
    * @param pluginName the name of the plugin calling the method; for logging and diagnostics only
-   * @param accountID the account to lock; it doesn't have to exist
-   * @param timeout how long to wait for the lock before giving up; it doesn't limit how long the
-   *        callback runs. If zero or negative, the lock is acquired only if it's available
-   *        immediately. Keep it short on a thread that runs the server, since waiting blocks it
+   * @param accountID the account to lock, in every world and currency; it doesn't have to exist
+   * @param timeout how long to wait for the lock, not how long the callback may run; zero or
+   *                negative means don't wait
    * @param callback the operations to run while the account is locked
    * @param <T> the type of the callback's result
    * @return the callback's result
    * @throws TimeoutException if the lock wasn't acquired in time; the callback didn't run
-   * @throws InterruptedException if the thread was interrupted while waiting for the lock; the
-   *         callback didn't run
+   * @throws InterruptedException if interrupted while waiting for the lock; the callback didn't run
    * @throws UnsupportedOperationException if the provider doesn't support locking
-   * @see #supportsAccountLock()
    * @since 2.22
    */
   default <T> T withAccountLock(@NotNull final String pluginName, @NotNull final UUID accountID,
