@@ -14,12 +14,12 @@ public class AccountLockDefaultsTest {
   private final Economy economy = new MinimalEconomy();
 
   @Test
-  public void providerThatDoesNotImplementLockingReportsNoSupport() {
+  public void supportsAccountLock_byDefault_returnsFalse() {
     assertFalse(economy.supportsAccountLock());
   }
 
   @Test
-  public void providerThatDoesNotImplementLockingThrowsWithoutRunningTheCallback() {
+  public void withAccountLock_byDefault_throwsWithoutRunningCallback() {
     final AtomicBoolean callbackRan = new AtomicBoolean();
 
     assertThrows(UnsupportedOperationException.class, () ->
