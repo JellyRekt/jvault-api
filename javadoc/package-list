@@ -1,0 +1,15 @@
+net.milkbowl.vault.chat
+net.milkbowl.vault.economy
+net.milkbowl.vault.permission
+net.milkbowl.vault2.chat
+net.milkbowl.vault2.economy
+net.milkbowl.vault2.helper
+net.milkbowl.vault2.helper.context
+net.milkbowl.vault2.helper.subject
+net.milkbowl.vault2.minecraft
+net.milkbowl.vault2.permission
+net.milkbowl.vault2.protection
+net.milkbowl.vault2.protection.actor
+net.milkbowl.vault2.protection.claim
+net.milkbowl.vault2.protection.context
+net.milkbowl.vault2.protection.management
