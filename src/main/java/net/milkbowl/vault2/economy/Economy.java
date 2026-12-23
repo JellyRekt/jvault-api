@@ -90,6 +90,16 @@ public interface Economy {
     return Optional.empty();
   }
 
+  /**
+   * Returns true if the economy plugin supports locking accounts.
+   *
+   * @return true if the economy plugin supports locking accounts.
+   * @since 2.22
+   */
+  default boolean supportsAccountLock() {
+    return false;
+  }
+
   /*
    * Currency-related methods follow.
    */
