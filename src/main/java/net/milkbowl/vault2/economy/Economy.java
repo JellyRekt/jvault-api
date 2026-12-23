@@ -20,6 +20,7 @@ import net.milkbowl.vault2.economy.EconomyResponse.ResponseType;
 import org.jetbrains.annotations.NotNull;
 
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -27,6 +28,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.TimeoutException;
+import java.util.function.Supplier;
 
 /**
  * The main economy API
@@ -88,6 +91,45 @@ public interface Economy {
    */
   default Optional<AsyncEconomy> async() {
     return Optional.empty();
+  }
+
+  /**
+   * Returns true if the economy plugin supports locking accounts.
+   *
+   * @return true if the economy plugin supports locking accounts.
+   * @since 2.22
+   */
+  default boolean supportsAccountLock() {
+    return false;
+  }
+
+  /**
+   * Runs a callback while holding an exclusive lock on an account, so that the callback can check
+   * the account and act on the result without anything else changing it in between.
+   *
+   * <p>
+   * Note: Providers must run the callback on the calling thread, and keep out every other change to
+   * the account until it completes, including their own and those made through the legacy API. They
+   * must release the lock even if the callback throws. Calls made by the callback use the lock it
+   * holds, and must not wait indefinitely for another account's lock.
+   * </p>
+   *
+   * @param pluginName the name of the plugin calling the method; for logging and diagnostics only
+   * @param accountID the account to lock, in every world and currency; it doesn't have to exist
+   * @param timeout how long to wait for the lock, not how long the callback may run; zero or
+   *                negative means don't wait
+   * @param callback the operations to run while the account is locked
+   * @param <T> the type of the callback's result
+   * @return the callback's result
+   * @throws TimeoutException if the lock wasn't acquired in time; the callback didn't run
+   * @throws InterruptedException if interrupted while waiting for the lock; the callback didn't run
+   * @throws UnsupportedOperationException if the provider doesn't support locking
+   * @since 2.22
+   */
+  default <T> T withAccountLock(@NotNull final String pluginName, @NotNull final UUID accountID,
+                                @NotNull final Duration timeout, @NotNull final Supplier<T> callback)
+      throws TimeoutException, InterruptedException {
+    throw new UnsupportedOperationException(getName() + " does not support locking accounts");
   }
 
   /*
