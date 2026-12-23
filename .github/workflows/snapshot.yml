@@ -34,3 +34,10 @@ jobs:
           CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
           CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
         run: ./gradlew publishAllPublicationsToCentralSnapshotsRepository
+
+      # The plugin bundles the API, so it has to be rebuilt to ship this snapshot. GITHUB_TOKEN can't
+      # reach another repository.
+      - name: Tell jvault-plugin about the new snapshot
+        env:
+          GH_TOKEN: ${{ secrets.REBUILD_TOKEN }}
+        run: gh api repos/JellyRekt/jvault-plugin/dispatches -f event_type=api-snapshot
