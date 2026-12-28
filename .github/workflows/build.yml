@@ -1,0 +1,53 @@
+name: Build
+
+# The fork's build of record. Upstream's workflows are left untouched so that rebases don't
+# conflict:
+#
+#  - gradle.yml builds pushes and pull requests to master only. It stays enabled, but it doesn't
+#    cover the branches this fork actually develops on, and its name belongs to upstream, so it
+#    isn't the check to require.
+#  - maven.yml builds pom.xml, which this fork leaves as upstream has it (Gradle is the build of
+#    record, see #2). It stays enabled as an upstream-compatibility signal only.
+#  - javadoc.yml publishes to the fork's own GitHub Pages. Left as is; publishing the fork's
+#    Javadoc is a separate decision.
+#
+# This workflow is the one to require on a pull request: it runs the Gradle build with its tests on
+# every branch the fork merges into.
+
+on:
+  pull_request:
+    branches:
+      - master
+      - upstream-next
+      - "proposal/**"
+  push:
+    branches:
+      - master
+      - upstream-next
+      - "proposal/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: ./gradlew build
