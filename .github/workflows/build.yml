@@ -11,7 +11,8 @@ name: Build
 #  - javadoc.yml publishes to the fork's own GitHub Pages. Left as is; publishing the fork's
 #    Javadoc is a separate decision.
 #
-# This workflow is the one to require on a pull request: it runs the Gradle build with its tests on
+# This workflow is the one to require on a pull request, as the check "verify" — upstream's two
+# workflows both contribute a check named "build". It runs the Gradle build with its tests on
 # every branch the fork merges into.
 
 on:
@@ -34,7 +35,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout sources
